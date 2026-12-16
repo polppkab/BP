@@ -165,39 +165,91 @@
     }
 
     /* ========================================
-       8. DOKUMEN SURAT
+       8. DOKUMEN SURAT - DISESUAIKAN DENGAN PDF A4
     ======================================== */
 
+    #preview { overflow-x: auto; }
+
     #paper {
-      font: 16px 'Times New Roman', serif;
-      color: #111;
-      background: white;
-      padding: 20px;
-      max-width: 850px;
+      width: 100%;
+      max-width: 794px;
+      min-height: 1123px;
       margin: auto;
+      padding: 26px 30px 22px;
+      background: #fff;
+      color: #111;
+      font: 14px/1.28 "Times New Roman", Times, serif;
     }
 
     #paper img {
-      max-width: 100%;
       display: block;
+      height: auto;
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #kopAtas {
+      width: 100%;
       margin: 0 auto 12px;
     }
+
+    #paper .doc-title {
+      text-align: center;
+      text-decoration: underline;
+      font-size: 16px;
+      font-weight: bold;
+      margin: 12px 0 0;
+    }
+
+    #paper .doc-number {
+      text-align: center;
+      margin: 0 0 34px;
+    }
+
+    #paper .intro { margin: 0 0 2px; }
+    #paper .official-detail { margin: 0 0 22px; }
+    #paper .explain { margin: 0 0 8px; }
 
     #paper table {
       width: 100%;
       border-collapse: collapse;
-      margin: 14px 0;
+      table-layout: fixed;
+      margin: 8px 0 18px;
+      font-size: 14px;
+      line-height: 1.12;
     }
 
-    #paper th,
-    #paper td {
+    #paper th, #paper td {
       border: 1px solid #222;
-      padding: 6px;
-      text-align: left;
+      padding: 3px 6px;
+      vertical-align: top;
+      overflow-wrap: break-word;
     }
 
     #paper th {
       text-align: center;
+      vertical-align: middle;
+      font-weight: bold;
+    }
+
+    #paper .col-no { width: 9%; }
+    #paper .col-name { width: 34%; }
+    #paper .col-rank { width: 23%; }
+    #paper .col-job { width: 34%; }
+    #paper .number-row td {
+      text-align: center;
+      padding: 2px 4px;
+      font-size: 12px;
+    }
+    #paper .employee-no { text-align: center; }
+    #paper .employee-data { white-space: normal; }
+    #paper .employee-data .nip { display: block; }
+
+    #paper .body-copy {
+      text-align: justify;
+      text-indent: 54px;
+      margin: 0 0 18px;
     }
 
     /* ========================================
@@ -205,24 +257,52 @@
     ======================================== */
 
     #sign {
-      margin: 25px 0 0 auto;
+      width: 360px;
+      max-width: 100%;
+      min-height: 0;
+      margin: 24px 0 20px auto;
       text-align: center;
-      width: 300px;
-      min-height: 170px;
+      line-height: 1.25;
     }
 
+    #sign .sign-city { text-align: right; margin-bottom: 4px; }
+    #sign .sign-job { display: block; }
+
     #sign img {
-      max-height: 95px;
-      max-width: 165px;
+      display: block;
+      width: auto;
+      max-width: 245px;
+      max-height: 90px;
+      margin: 3px auto 2px;
+      object-fit: contain;
     }
 
     /* ========================================
-       10. CATATAN
+       10. CATATAN DAN TEMBUSAN
     ======================================== */
 
     .notes {
-      font-size: 12px;
-      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      column-gap: 6px;
+      font-size: 13px;
+      line-height: 1.2;
+      margin-top: 14px;
+    }
+    .notes-label { grid-row: 1 / span 2; }
+    .note-item { margin-bottom: 4px; }
+    .copies { margin-top: 26px; font-size: 14px; line-height: 1.25; }
+    #kopBawah {
+      width: 100%;
+      margin: 26px auto 0;
+    }
+
+    @media (max-width: 650px) {
+      #paper { padding: 16px 12px; min-height: 0; font-size: 12px; }
+      #paper table { font-size: 11px; }
+      #paper th, #paper td { padding: 3px; }
+      #sign { width: 300px; }
+      .notes { grid-template-columns: 58px 1fr; font-size: 11px; }
     }
 
     /* ========================================
@@ -255,35 +335,13 @@
     ======================================== */
 
     @media print {
-      body {
-        background: #fff;
-      }
-
-      .no-print,
-      header {
-        display: none !important;
-      }
-
-      .wrap {
-        margin: 0;
-        padding: 0;
-      }
-
-      .card {
-        border: 0;
-        box-shadow: none;
-        padding: 0;
-      }
-
-      #paper {
-        padding: 0;
-        max-width: none;
-      }
-
-      @page {
-        size: A4;
-        margin: 12mm;
-      }
+      html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+      .no-print, header { display: none !important; }
+      .wrap { max-width: none; margin: 0; padding: 0; }
+      .card, #preview { border: 0; box-shadow: none; padding: 0; margin: 0; }
+      #paper { width: 100%; max-width: none; min-height: 0; padding: 0; margin: 0; }
+      #paper table, #sign, .notes, .copies { page-break-inside: avoid; }
+      @page { size: A4; margin: 12mm 14mm 11mm; }
     }
   </style>
 </head>
@@ -482,114 +540,76 @@
         <div id="paper">
 
           <!-- KOP SURAT ATAS -->
-
           <img id="kopAtas" alt="Kop surat atas">
 
-
-          <!-- JUDUL SURAT -->
-
-          <h3 style="text-align:center;text-decoration:underline">
-            SURAT KETERANGAN
-          </h3>
-
-          <p style="text-align:center">
-            Nomor: <span id="pnum"></span>
-          </p>
-
+          <!-- JUDUL DAN NOMOR SURAT -->
+          <h3 class="doc-title">SURAT KETERANGAN</h3>
+          <p class="doc-number">Nomor : <span id="pnum"></span></p>
 
           <!-- IDENTITAS PEJABAT -->
-
-          <p>
-            Yang bertanda tangan di bawah ini:
+          <p class="intro">Yang bertanda tangan di bawah ini :</p>
+          <p class="official-detail">
+            Nama&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <b id="oname"></b><br>
+            Jabatan&nbsp;: <span id="ojob"></span>
           </p>
 
-          <p>
-            Nama : <b id="oname"></b>
-            <br>
-            Jabatan : <span id="ojob"></span>
-          </p>
-
+          <p class="explain">dengan ini menerangkan bahwa :</p>
 
           <!-- TABEL PEGAWAI -->
-
-          <p>
-            Dengan ini menerangkan bahwa:
-          </p>
-
           <table>
-
+            <colgroup>
+              <col class="col-no"><col class="col-name"><col class="col-rank"><col class="col-job">
+            </colgroup>
             <thead>
               <tr>
-                <th>No.</th>
-                <th>Nama / NIP</th>
-                <th>Pangkat / Golongan</th>
-                <th>Jabatan</th>
+                <th>NO.</th>
+                <th>NAMA/NIP</th>
+                <th>PANGKAT/<br>GOL. RUANG</th>
+                <th>JABATAN</th>
+              </tr>
+              <tr class="number-row">
+                <td>1</td><td>2</td><td>3</td><td>4</td>
               </tr>
             </thead>
-
             <tbody id="tbody"></tbody>
-
           </table>
 
-
           <!-- ISI SURAT -->
-
-          <p>
-            Nama yang tercantum tersebut adalah anggota yang telah melaksanakan Piket Mako tanggal
-            <b id="ppiket"></b>,
-            pada Satuan Polisi Pamong Praja Kabupaten Sukabumi dan diberikan dispensasi Bebas Piket (BP) pada tanggal
+          <p class="body-copy">
+            Nama yang tercantum tersebut adalah anggota yang telah melaksanakan Piket Mako tanggal,
+            <b id="ppiket"></b>, pada Satuan Polisi Pamong Praja Kabupaten Sukabumi dan bagi yang
+            bersangkutan diberikan dispensasi <b>Bebas Piket (BP)</b> pada tanggal,
             <b id="pbebas"></b>.
           </p>
 
-          <p>
-            Demikian Surat Keterangan Bebas Piket ini dibuat untuk digunakan sebagaimana mestinya. Kepada yang berkepentingan diharap dimaklum.
+          <p class="body-copy">
+            Demikian Surat Keterangan Bebas Piket ini dibuat untuk digunakan sebagaimana mestinya.
+            Kepada yang berkepentingan diharap dimaklum.
           </p>
 
-
           <!-- TANDA TANGAN -->
-
           <div id="sign">
-
-            <div>
-              Palabuhanratu, <span id="pissue"></span>
-            </div>
-
-            <b id="ojob2"></b>
-
+            <div class="sign-city">Palabuhanratu, <span id="pissue"></span></div>
+            <b class="sign-job" id="ojob2"></b>
             <img id="tte" alt="Tanda tangan elektronik">
-
-            <b>
-              <u id="oname2"></u>
-            </b>
-
-            <br>
-
+            <b><u id="oname2"></u></b><br>
             <span id="onip"></span>
-
           </div>
-
 
           <!-- CATATAN -->
-
           <div class="notes">
-
-            Catatan:
-
-            <br>
-
-            1. Petugas yang sedang Bebas Piket adalah anggota cadangan yang bilamana diperlukan dapat dipanggil sewaktu-waktu untuk kepentingan kedinasan.
-
-            <br>
-
-            2. Dispensasi Bebas Piket tidak berlaku bagi anggota yang tidak melaksanakan Piket Mako.
-
+            <div class="notes-label">Catatan&nbsp; :</div>
+            <div class="note-item">1. Petugas yang sedang Bebas Piket adalah anggota cadangan yang bilamana diperlukan dapat dipanggil sewaktu-waktu untuk kepentingan kedinasan.</div>
+            <div class="note-item">2. Dispensasi Bebas Piket tidak berlaku bagi anggota yang tidak melaksanakan Piket Mako.</div>
           </div>
 
+          <!-- TEMBUSAN DAN KETERANGAN TTE -->
+          <div class="copies">
+            Tembusan, kepada :<br>
+            Yth. Sekretaris Daerah Kab. Sukabumi (SL)
+          </div>
 
-          <!-- KOP SURAT BAWAH -->
-
-          <img id="kopBawah" alt="Kop surat bawah">
-
+          <img id="kopBawah" alt="Keterangan tanda tangan elektronik">
         </div>
 
       </section>
@@ -609,7 +629,7 @@
     // 1. KONFIGURASI API
     // ======================================
 
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyw3HbjW63pqie09rrsBj1Z2Xyk8Xekpm6DATo_eCEo6AHz-Q6CjXSe4CSzdBVqNgv47g/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbw4izudDsDeMLv-y8H5b27xqje-GQZik0mHAGSL4m5D7-mV54JOSclLMNSmmE-Yp6gAvg/exec';
 
     let token = '';
     let staff = [];
@@ -1007,14 +1027,11 @@
 
         <tr>
 
-          <td style="text-align:center">
-            ${i + 1}
-          </td>
+          <td class="employee-no">${i + 1}.</td>
 
-          <td>
+          <td class="employee-data">
             ${esc(e.name)}
-            <br>
-            NIP. ${esc(e.nip)}
+            <span class="nip">NIP. ${esc(e.nip)}</span>
           </td>
 
           <td>
