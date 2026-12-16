@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Surat Bebas Piket</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    :root{--navy:#172b4d;--blue:#2457a7;--teal:#0f8b8d;--gold:#d9a441;--ink:#253247;--muted:#718096;--line:#e5eaf1;--bg:#f3f6fb}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+    .topbar{background:linear-gradient(115deg,#142746,#2457a7);color:#fff;padding:20px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 5px 18px #172b4d22}
+    .brand{display:flex;align-items:center;gap:14px}.brand-mark{width:44px;height:44px;border-radius:12px;background:#ffffff20;display:grid;place-items:center;font-size:23px}
+    .brand h1{font-size:19px;margin:0 0 4px;font-weight:750}.brand p{margin:0;color:#dbe7fa;font-size:12px}
+    .top-pill{font-size:12px;background:#ffffff1c;border:1px solid #ffffff33;padding:8px 12px;border-radius:30px}
+    .shell{max-width:1440px;margin:24px auto;padding:0 22px;display:grid;grid-template-columns:minmax(360px, .92fr) minmax(460px,1.08fr);gap:22px;align-items:start}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #20375b0b;overflow:hidden}
+    .panel-head{padding:18px 21px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+    .panel-head h2{margin:0;font-size:16px}.panel-head small{color:var(--muted)}
+    .form-body{padding:20px}.section-label{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:#7b8798;font-weight:800;margin:2px 0 13px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{margin-bottom:15px}.field label{display:block;font-size:12px;font-weight:700;color:#4b5870;margin-bottom:7px}
+    input,select{width:100%;border:1px solid #dce3ed;border-radius:9px;padding:11px 12px;font:inherit;font-size:13px;color:#27364b;background:#fff;outline:none}
+    input:focus,select:focus{border-color:#4f7dc5;box-shadow:0 0 0 3px #2457a718}
+    .employee-add{display:grid;grid-template-columns:1fr 44px;gap:8px}.add-btn{border:0;border-radius:9px;background:var(--teal);color:#fff;font-size:22px;cursor:pointer}
+    .hint{font-size:11px;color:var(--muted);margin:7px 0 0}
+    .picked{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:12px}
+    .picked-head,.picked-row{display:grid;grid-template-columns:32px 1fr 32px;gap:8px;align-items:center;padding:10px 12px}
+    .picked-head{background:#f6f8fb;font-size:11px;font-weight:800;color:#6d7a8d}.picked-row{border-top:1px solid var(--line);font-size:12px}
+    .picked-row small{display:block;color:#78869a;margin-top:3px}.remove{border:0;background:#fff0f0;color:#c0392b;border-radius:7px;width:28px;height:28px;cursor:pointer}
+    .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.btn{border:0;border-radius:9px;padding:11px 16px;font-weight:750;font-size:12px;cursor:pointer;transition:.15s}
+    .btn:hover{filter:brightness(.96);transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:wait}
+    .primary{background:var(--blue);color:#fff}.success{background:#0f8b66;color:#fff}.gold{background:#d69a2d;color:#fff}.soft{background:#edf2f8;color:#34445d}
+    .status{font-size:12px;color:var(--muted);margin-top:12px;min-height:17px}
+    .preview-wrap{padding:16px;background:#e9eef5;max-height:calc(100vh - 130px);overflow:auto}
+    .preview-toolbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;color:#52627a;font-size:12px}
+    #paper{width:100%;max-width:794px;min-height:1123px;margin:auto;background:white;padding:35px 42px 38px;box-shadow:0 4px 22px #263c5b20;color:#111;font-family:"Times New Roman",serif;font-size:13px;line-height:1.35}
+    #paper .letterhead{width:100%;display:block;max-height:96px;object-fit:contain;margin:0 auto 12px}
+    .paper-title{text-align:center;font-weight:bold;text-decoration:underline;font-size:15px;margin-top:3px}
+    .paper-number{text-align:center;margin-bottom:28px}.paper-intro{margin-bottom:17px}
+    .official{margin:7px 0 18px 0}.official div{display:grid;grid-template-columns:65px 12px 1fr}
+    .table-title{margin:0 0 8px}.letter-table{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed}
+    .letter-table th,.letter-table td{border:1px solid #222;padding:4px 5px;vertical-align:middle}
+    .letter-table th{text-align:center;font-weight:bold}.letter-table .no{width:9%;text-align:center}.letter-table .name{width:34%}.letter-table .rank{width:24%;text-align:center}.letter-table .job{width:33%}
+    .letter-table .sub{font-size:10px;text-align:center;padding:2px}
+    .paragraph{margin:19px 0 16px;text-align:justify;text-indent:45px}
+    .closing{text-align:justify;text-indent:35px;margin:15px 0 28px}
+    .sign{text-align:right;margin:0 15px 0 0}.sign strong{display:block;margin-top:8px}
+    .notes{margin-top:34px;font-size:11.5px}.notes-row{display:grid;grid-template-columns:60px 18px 1fr;margin:3px 0}
+    .copy{margin-top:25px;font-size:11.5px}
+    .modal{position:fixed;inset:0;background:#0c1834a8;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+    .modal.open{display:flex}.modal-card{background:white;border-radius:14px;width:min(520px,100%);padding:22px;box-shadow:0 18px 50px #0003}
+    .modal-card h3{margin:0 0 17px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:15px}
+    .toast{position:fixed;bottom:20px;right:20px;background:#172b4d;color:white;padding:12px 16px;border-radius:10px;font-size:13px;display:none;z-index:20}
+    @media(max-width:950px){.shell{grid-template-columns:1fr}.preview-wrap{max-height:none}#paper{min-height:0;padding:24px 20px}.top-pill{display:none}}
+    @media(max-width:560px){.topbar{padding:16px}.shell{padding:0 10px;margin:12px auto;gap:12px}.form-body{padding:15px}.grid2{grid-template-columns:1fr;gap:0}.panel-head{padding:15px}.preview-wrap{padding:8px}#paper{padding:18px 12px;font-size:10px}.letter-table{font-size:8px}.letter-table th,.letter-table td{padding:3px 2px}.letter-table .sub{font-size:7px}.paper-number{margin-bottom:18px}.letterhead{max-height:65px!important}}
+    @media print{body{background:#fff}#paper{box-shadow:none;margin:0;max-width:none;width:100%;min-height:0}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">✦</div><div><h1>Surat Keterangan Bebas Piket</h1><p>Satuan Polisi Pamong Praja Kabupaten Sukabumi</p></div></div>
+  <div class="top-pill">Aplikasi Administrasi • Responsif PC & Mobile</div>
+</header>
+
+<main class="shell">
+  <section class="panel">
+    <div class="panel-head"><h2>Form Surat</h2><small id="numberLabel">Memuat nomor...</small></div>
+    <div class="form-body">
+      <div class="section-label">Informasi surat</div>
+      <div class="field"><label>Nomor Surat (otomatis)</label><input id="nomor" readonly></div>
+      <div class="grid2">
+        <div class="field"><label>Tanggal Surat</label><input type="date" id="tanggalSurat"></div>
+        <div class="field"><label>Tanggal Piket Mako</label><input type="date" id="tanggalPiket"></div>
+      </div>
+      <div class="field"><label>Tanggal Bebas Piket (BP)</label><input type="date" id="tanggalBP"></div>
+
+      <div class="section-label" style="margin-top:9px">Pejabat penandatangan</div>
+      <div class="field"><label>Nama Pejabat</label><input id="pejNama" readonly></div>
+      <div class="grid2">
+        <div class="field"><label>NIP</label><input id="pejNip" readonly></div>
+        <div class="field"><label>Jabatan</label><input id="pejJabatan" readonly></div>
+      </div>
+      <button class="btn soft" type="button" onclick="openPejabat()">✎ Update Pejabat</button>
+
+      <div class="section-label" style="margin-top:24px">Tambah anggota bebas piket</div>
+      <div class="employee-add">
+        <select id="employeeSelect"><option value="">Cari / pilih nama atau NIP...</option></select>
+        <button class="add-btn" type="button" onclick="addEmployee()" title="Tambah anggota">+</button>
+      </div>
+      <p class="hint">Pilih anggota dari daftar pencarian, lalu tekan tombol + untuk memasukkannya ke tabel surat.</p>
+      <div class="picked">
+        <div class="picked-head"><span>No.</span><span>Nama / NIP • Pangkat / Jabatan</span><span></span></div>
+        <div id="pickedRows"><div style="padding:14px;color:#8995a5;font-size:12px">Belum ada anggota dipilih.</div></div>
+      </div>
+      <div class="actions">
+        <button class="btn success" onclick="saveData()">✓ Simpan Data</button>
+        <button class="btn primary" onclick="showPreview()">▣ View Surat</button>
+        <button class="btn gold" onclick="downloadPdf()">↓ Export PDF</button>
+        <button class="btn soft" onclick="exportData()">⇩ Export Data Excel/CSV</button>
+      </div>
+      <div class="status" id="status"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Pratinjau Surat</h2><small>Hasil sebelum cetak / PDF</small></div>
+    <div class="preview-wrap">
+      <div class="preview-toolbar"><span>Preview A4 • dapat diperiksa sebelum ekspor</span><span>Live preview</span></div>
+      <article id="paper">
+        <img class="letterhead" src="assets/kop-satpolpp.png" alt="Kop Surat Satpol PP">
+        <div class="paper-title">SURAT KETERANGAN</div>
+        <div class="paper-number">Nomor : <span id="pvNomor">-</span></div>
+        <div class="paper-intro">Yang bertanda tangan dibawah ini :</div>
+        <div class="official">
+          <div><span>Nama</span><span>:</span><strong id="pvPejNama">-</strong></div>
+          <div><span>Jabatan</span><span>:</span><span id="pvPejJabatan">-</span></div>
+        </div>
+        <div class="table-title">dengan ini menerangkan bahwa :</div>
+        <table class="letter-table">
+          <thead>
+            <tr><th class="no">NO.</th><th class="name">NAMA/NIP</th><th class="rank">PANGKAT/<br>GOL. RUANG</th><th class="job">JABATAN</th></tr>
+            <tr><td class="sub">1</td><td class="sub">2</td><td class="sub">3</td><td class="sub">4</td></tr>
+          </thead>
+          <tbody id="pvEmployees"><tr><td colspan="4" style="text-align:center">Belum ada anggota dipilih</td></tr></tbody>
+        </table>
+        <p class="paragraph">Nama yang tercantum tersebut adalah anggota yang telah melaksanakan Piket Mako tanggal, <b id="pvPiket">-</b>, pada Satuan Polisi Pamong Praja Kabupaten Sukabumi dan bagi yang bersangkutan diberikan dispensasi <b>Bebas Piket (BP) pada tanggal, <span id="pvBP">-</span></b>.</p>
+        <p class="closing">Demikian Surat Keterangan Bebas Piket ini dibuat untuk digunakan sebagaimana mestinya. Kepada yang berkepentingan diharap dimaklum.</p>
+        <div class="sign"><span>Palabuhanratu, <span id="pvTanggal">-</span></span><strong id="pvJabatanTtd">KEPALA SATUAN POLISI PAMONG PRAJA</strong><br><br><br><strong id="pvNamaTtd"></strong></div>
+        <div class="notes">
+          <div class="notes-row"><b>Catatan</b><span>:</span><span>1. Petugas yang sedang Bebas Piket adalah anggota cadangan yang bilamana diperlukan dapat dipanggil sewaktu-waktu untuk kepentingan kedinasan.</span></div>
+          <div class="notes-row"><span></span><span></span><span>2. Dispensasi Bebas Piket tidak berlaku bagi anggota yang tidak melaksanakan Piket Mako.</span></div>
+        </div>
+        <div class="copy"><b>Tembusan, kepada :</b><br>Yth. Sekretaris Daerah Kab. Sukabumi (SL)</div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="pejModal">
+  <div class="modal-card">
+    <h3>Update Pejabat Penandatangan</h3>
+    <div class="field"><label>Nama Pejabat</label><input id="editNama"></div>
+    <div class="field"><label>NIP</label><input id="editNip"></div>
+    <div class="field"><label>Jabatan</label><input id="editJabatan"></div>
+    <div class="modal-actions"><button class="btn soft" onclick="closePejabat()">Batal</button><button class="btn primary" onclick="savePejabat()">Simpan Perubahan</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  // Ganti dengan URL Web App Apps Script setelah Deploy.
+  const API_URL = 'https://script.google.com/macros/s/AKfycbyVq3DdOwu8tjdSw6SLZuolRynQ6MncXPd6oHHNXegBW9aOkSM6c-ALZgccfzadDo_-ow/exec';
+  let employees = [], selected = [], pejabat = {}, saved = false;
+  const $ = id => document.getElementById(id);
+  function api(action, payload={}) {
+    return new Promise((resolve,reject)=>{
+      if(API_URL.startsWith('PASTE_')) return reject(new Error('Atur API_URL pada Index.html terlebih dahulu.'));
+      const cb='gasCb_'+Date.now()+'_'+Math.floor(Math.random()*100000);
+      const script=document.createElement('script');
+      const cleanup=()=>{delete window[cb];script.remove()};
+      window[cb]=data=>{cleanup(); if(data && data.ok===false) reject(new Error(data.error||'Permintaan gagal')); else resolve(data)};
+      script.onerror=()=>{cleanup();reject(new Error('Tidak dapat menghubungi Google Apps Script. Periksa URL dan deployment.'))};
+      const params=new URLSearchParams({action,callback:cb,payload:JSON.stringify(payload)});
+      script.src=API_URL+'?'+params.toString();
+      document.body.appendChild(script);
+    });
+  }
+  const dateToday = () => {
+    const d = new Date(), local = new Date(d.getTime() - d.getTimezoneOffset()*60000);
+    return local.toISOString().slice(0,10);
+  };
+  const formatDate = value => {
+    if (!value) return '........................';
+    const [y,m,d] = value.split('-').map(Number);
+    return new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,d));
+  };
+  function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3000)}
+  function setStatus(msg){$('status').textContent=msg}
+  function init(){
+    const today=dateToday(); $('tanggalSurat').value=today; $('tanggalPiket').value=today; $('tanggalBP').value=today;
+    ['tanggalSurat','tanggalPiket','tanggalBP'].forEach(id=>$(id).addEventListener('change',updatePreview));
+    ['tanggalSurat','tanggalPiket','tanggalBP'].forEach(id=>$(id).addEventListener('input',updatePreview));
+    api('init').then(data=>{
+      employees=data.employees||[]; pejabat=data.pejabat||{};
+      $('nomor').value=data.nextNumber; $('numberLabel').textContent='Nomor berikutnya';
+      fillPejabat(); fillEmployeeSelect(); updatePreview();
+    }).catch(err=>setStatus(err.message||String(err)));
+  }
+  function fillPejabat(){
+    $('pejNama').value=pejabat.nama||''; $('pejNip').value=pejabat.nip||''; $('pejJabatan').value=pejabat.jabatan||'';
+    updatePreview();
+  }
+  function fillEmployeeSelect(){
+    const s=$('employeeSelect'); s.innerHTML='<option value="">Cari / pilih nama atau NIP...</option>';
+    employees.forEach((e,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=e.nama+' — NIP '+e.nip;s.appendChild(o)});
+  }
+  function addEmployee(){
+    const idx=$('employeeSelect').value;
+    if(idx==='') return toast('Pilih nama anggota terlebih dahulu.');
+    const e=employees[Number(idx)];
+    if(selected.some(x=>x.nip===e.nip)) return toast('Anggota tersebut sudah ada di tabel.');
+    selected.push({...e}); $('employeeSelect').value=''; renderPicked(); updatePreview(); saved=false;
+  }
+  function removeEmployee(i){selected.splice(i,1);renderPicked();updatePreview();saved=false}
+  function renderPicked(){
+    const host=$('pickedRows');
+    if(!selected.length){host.innerHTML='<div style="padding:14px;color:#8995a5;font-size:12px">Belum ada anggota dipilih.</div>';return}
+    host.innerHTML=selected.map((e,i)=>`<div class="picked-row"><b>${i+1}.</b><span><b>${escapeHtml(e.nama)}</b><small>NIP. ${escapeHtml(e.nip)} · ${escapeHtml(e.pangkat)} · ${escapeHtml(e.jabatan)}</small></span><button class="remove" onclick="removeEmployee(${i})" title="Hapus">×</button></div>`).join('');
+  }
+  function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function updatePreview(){
+    $('pvNomor').textContent=$('nomor').value||'-';
+    $('pvPejNama').textContent=pejabat.nama||'-'; $('pvPejJabatan').textContent=pejabat.jabatan||'-';
+    $('pvPiket').textContent=formatDate($('tanggalPiket').value);
+    $('pvBP').textContent=formatDate($('tanggalBP').value);
+    $('pvTanggal').textContent=formatDate($('tanggalSurat').value);
+    $('pvJabatanTtd').textContent=(pejabat.jabatan||'KEPALA SATUAN POLISI PAMONG PRAJA').toUpperCase();
+    $('pvNamaTtd').textContent=pejabat.nama||'';
+    $('pvEmployees').innerHTML=selected.length?selected.map((e,i)=>`<tr><td class="no">${i+1}.</td><td>${escapeHtml(e.nama)}<br>NIP. ${escapeHtml(e.nip)}</td><td class="rank">${escapeHtml(e.pangkat)}</td><td>${escapeHtml(e.jabatan)}</td></tr>`).join(''):'<tr><td colspan="4" style="text-align:center">Belum ada anggota dipilih</td></tr>';
+  }
+  function openPejabat(){
+    $('editNama').value=pejabat.nama||'';$('editNip').value=pejabat.nip||'';$('editJabatan').value=pejabat.jabatan||'';
+    $('pejModal').classList.add('open');
+  }
+  function closePejabat(){$('pejModal').classList.remove('open')}
+  function savePejabat(){
+    const data={nama:$('editNama').value.trim(),nip:$('editNip').value.trim(),jabatan:$('editJabatan').value.trim()};
+    if(!data.nama||!data.nip||!data.jabatan)return toast('Lengkapi seluruh data pejabat.');
+    api('updatePejabat',data).then(()=>{pejabat=data;fillPejabat();closePejabat();toast('Data pejabat berhasil diperbarui.');saved=false})
+      .catch(e=>toast(e.message||String(e)));
+  }
+  function collectData(){return {
+    tanggalSurat:$('tanggalSurat').value,tanggalPiket:$('tanggalPiket').value,tanggalBP:$('tanggalBP').value,
+    pejabat,anggota:selected
+  }}
+  function saveData(){
+    if(!selected.length)return toast('Tambahkan minimal satu anggota.');
+    if(!$('tanggalSurat').value||!$('tanggalPiket').value||!$('tanggalBP').value)return toast('Lengkapi tanggal surat dan tanggal piket.');
+    setStatus('Menyimpan data ke Google Sheets...');
+    api('save',collectData()).then(res=>{
+      $('nomor').value=res.nomor;updatePreview();saved=true;
+      setStatus('Tersimpan: '+res.nomor);toast('Data surat berhasil disimpan.');
+      api('init').then(d=>{window.nextNumber=d.nextNumber});
+    }).catch(e=>{setStatus(e.message||String(e));toast('Gagal menyimpan data.')});
+  }
+  function showPreview(){updatePreview();$('paper').scrollIntoView({behavior:'smooth',block:'start'});toast('Pratinjau diperbarui.')}
+  function downloadPdf(){
+    if(!selected.length)return toast('Tambahkan anggota sebelum ekspor PDF.');
+    updatePreview();
+    const element=$('paper'), opt={margin:[8,8,8,8],filename:'Surat-Bebas-Piket-'+($('nomor').value||'draft').replace(/[\/]/g,'-')+'.pdf',image:{type:'jpeg',quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['avoid-all','css','legacy']}};
+    html2pdf().set(opt).from(element).save();
+  }
+  function exportData(){
+    api('export').then(res=>{
+      const blob=new Blob(['\ufeff'+res.csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download='Data-PIC-Satpol-PP.csv';a.click();URL.revokeObjectURL(url);
+      toast('Data PIC berhasil diunduh dalam format CSV (dapat dibuka di Excel).');
+    }).catch(e=>toast(e.message||String(e)));
+  }
+  window.addEventListener('load',init);
+</script>
+</body>
+</html>
