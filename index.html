@@ -3,25 +3,22 @@
 <html lang="id">
 
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Surat Keterangan Bebas Piket - Satpol PP Kabupaten Sukabumi</title>
 
   <style>
+
     /* ==================================================
        1. PENGATURAN DASAR
     ================================================== */
 
     :root {
-      --navy: #172b4d;
-      --blue: #2457a7;
-      --teal: #0f8b8d;
-      --gold: #d69a2d;
-      --ink: #253247;
-      --muted: #718096;
-      --line: #e5eaf1;
-      --bg: #f3f6fb;
+      --navy: #15395f;
+      --gold: #d6a84b;
+      --bg: #f2f5f9;
+      --line: #d8e0e9;
     }
 
     * {
@@ -31,112 +28,65 @@
     body {
       margin: 0;
       background: var(--bg);
-      font-family: Inter, "Segoe UI", Arial, sans-serif;
-      color: var(--ink);
+      color: #202b38;
+      font: 15px Arial, sans-serif;
     }
 
 
     /* ==================================================
-       2. HEADER / TOPBAR
+       2. HEADER
     ================================================== */
 
-    .topbar {
-      background: linear-gradient(115deg, #142746, #2457a7);
+    header {
+      background: var(--navy);
       color: #fff;
-      padding: 19px 26px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      box-shadow: 0 5px 18px #172b4d22;
+      padding: 22px 18px;
+      text-align: center;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
+    header h1 {
+      font-size: 22px;
+      margin: 0 0 6px;
     }
 
-    .brand-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: #ffffff20;
-      display: grid;
-      place-items: center;
-      font-size: 23px;
-    }
-
-    .brand h1 {
-      font-size: 19px;
-      margin: 0 0 4px;
-    }
-
-    .brand p {
+    header p {
       margin: 0;
-      color: #dbe7fa;
-      font-size: 12px;
-    }
-
-    .top-pill {
-      font-size: 12px;
-      background: #ffffff1c;
-      border: 1px solid #ffffff33;
-      padding: 8px 12px;
-      border-radius: 30px;
+      color: #dce7f2;
     }
 
 
     /* ==================================================
-       3. LAYOUT UTAMA
+       3. LAYOUT DAN CARD
     ================================================== */
 
-    .shell {
-      max-width: 1450px;
+    .wrap {
+      max-width: 1100px;
       margin: 22px auto;
-      padding: 0 22px;
-      display: grid;
-      grid-template-columns: minmax(360px, .92fr) minmax(460px, 1.08fr);
-      gap: 22px;
-      align-items: start;
+      padding: 0 14px;
     }
 
-    .panel {
-      background: #fff;
+    .card {
+      background: white;
       border: 1px solid var(--line);
-      border-radius: 16px;
-      box-shadow: 0 8px 28px #20375b0b;
-      overflow: hidden;
-    }
-
-    .panel-head {
-      padding: 17px 20px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .panel-head h2 {
-      margin: 0;
-      font-size: 16px;
-    }
-
-    .panel-head small {
-      color: var(--muted);
-    }
-
-    .form-body {
+      border-radius: 12px;
       padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 12px #18395f0b;
     }
 
-    .section-label {
-      font-size: 11px;
-      letter-spacing: .11em;
-      text-transform: uppercase;
-      color: #7b8798;
-      font-weight: 800;
-      margin: 2px 0 13px;
+    h2 {
+      font-size: 18px;
+      color: var(--navy);
+      margin: 0 0 14px;
+    }
+
+    .hide {
+      display: none !important;
+    }
+
+    .muted {
+      color: #64748b;
+      font-size: 13px;
     }
 
 
@@ -144,551 +94,206 @@
        4. FORM INPUT
     ================================================== */
 
-    .grid2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 13px;
-    }
-
-    .field {
-      margin-bottom: 14px;
-    }
-
-    .field label {
+    label {
       display: block;
-      font-size: 12px;
       font-weight: 700;
-      color: #4b5870;
-      margin-bottom: 7px;
+      margin: 10px 0 6px;
     }
 
     input,
     select {
       width: 100%;
-      border: 1px solid #dce3ed;
-      border-radius: 9px;
-      padding: 11px 12px;
-      font: inherit;
-      font-size: 13px;
-      color: #27364b;
-      background: #fff;
-      outline: none;
-    }
-
-    input:focus,
-    select:focus {
-      border-color: #4f7dc5;
-      box-shadow: 0 0 0 3px #2457a718;
-    }
-
-
-    /* ==================================================
-       5. TAMBAH ANGGOTA PEGAWAI
-    ================================================== */
-
-    .employee-add {
-      display: grid;
-      grid-template-columns: 1fr 44px;
-      gap: 8px;
-    }
-
-    .add-btn {
-      border: 0;
-      border-radius: 9px;
-      background: var(--teal);
-      color: #fff;
-      font-size: 22px;
-      cursor: pointer;
-    }
-
-    .hint {
-      font-size: 11px;
-      color: var(--muted);
-      margin: 7px 0 0;
-    }
-
-    .picked {
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-      margin-top: 12px;
-    }
-
-    .picked-head,
-    .picked-row {
-      display: grid;
-      grid-template-columns: 32px 1fr 32px;
-      gap: 8px;
-      align-items: center;
-      padding: 10px 12px;
-    }
-
-    .picked-head {
-      background: #f6f8fb;
-      font-size: 11px;
-      font-weight: 800;
-      color: #6d7a8d;
-    }
-
-    .picked-row {
-      border-top: 1px solid var(--line);
-      font-size: 12px;
-    }
-
-    .picked-row small {
-      display: block;
-      color: #78869a;
-      margin-top: 3px;
-    }
-
-    .remove {
-      border: 0;
-      background: #fff0f0;
-      color: #c0392b;
+      padding: 11px;
+      border: 1px solid #bcc9d6;
       border-radius: 7px;
-      width: 28px;
-      height: 28px;
-      cursor: pointer;
+      font: inherit;
+      background: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
 
     /* ==================================================
-       6. TOMBOL DAN STATUS
+       5. TOMBOL
     ================================================== */
+
+    button {
+      border: 0;
+      border-radius: 7px;
+      padding: 11px 16px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 5px 5px 5px 0;
+    }
+
+    button.secondary {
+      background: #64748b;
+    }
+
+    button.gold {
+      background: #a9781e;
+    }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 20px;
-    }
-
-    .btn {
-      border: 0;
-      border-radius: 9px;
-      padding: 11px 15px;
-      font-weight: 750;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      filter: brightness(.96);
-    }
-
-    .btn:disabled {
-      opacity: .55;
-      cursor: wait;
-    }
-
-    .primary {
-      background: var(--blue);
-      color: #fff;
-    }
-
-    .success {
-      background: #0f8b66;
-      color: #fff;
-    }
-
-    .gold {
-      background: #d69a2d;
-      color: #fff;
-    }
-
-    .soft {
-      background: #edf2f8;
-      color: #34445d;
-    }
-
-    .status {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 12px;
-      min-height: 17px;
+      gap: 6px;
     }
 
 
     /* ==================================================
-       7. AREA PREVIEW SURAT
+       6. DAFTAR PEGAWAI
     ================================================== */
 
-    .preview-wrap {
-      padding: 16px;
-      background: #e9eef5;
-      max-height: calc(100vh - 115px);
-      overflow: auto;
-    }
-
-    .preview-toolbar {
+    .person {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 0 0 12px;
-      color: #52627a;
-      font-size: 12px;
-    }
-
-    #paper {
-      width: 100%;
-      max-width: 794px;
-      min-height: 1123px;
-      margin: auto;
-      background: white;
-      padding: 35px 42px 38px;
-      box-shadow: 0 4px 22px #263c5b20;
-      color: #111;
-      font-family: "Times New Roman", serif;
-      font-size: 13px;
-      line-height: 1.35;
-    }
-
-    #paper .letterhead {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: contain;
-      margin: 0 auto 12px;
-    }
-
-    #paper .signature-image {
-      display: block;
-      width: 220px;
-      height: auto;
-      margin: 2px 0 0 auto;
-    }
-
-    #paper .footer-image {
-      display: block;
-      width: 82%;
-      height: auto;
-      margin: 22px 0 0 0;
-    }
-
-    .paper-title {
-      text-align: center;
-      font-weight: bold;
-      text-decoration: underline;
-      font-size: 15px;
-      margin-top: 3px;
-    }
-
-    .paper-number {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .paper-intro {
-      margin-bottom: 17px;
-    }
-
-    .official {
-      margin: 7px 0 18px;
-    }
-
-    .official div {
-      display: grid;
-      grid-template-columns: 65px 12px 1fr;
-    }
-
-
-    /* ==================================================
-       8. TABEL PEGAWAI PADA SURAT
-    ================================================== */
-
-    .letter-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 11.5px;
-      table-layout: fixed;
-    }
-
-    .letter-table th,
-    .letter-table td {
-      border: 1px solid #222;
-      padding: 4px 5px;
-      vertical-align: middle;
-    }
-
-    .letter-table th {
-      text-align: center;
-    }
-
-    .letter-table .no {
-      width: 9%;
-      text-align: center;
-    }
-
-    .letter-table .name {
-      width: 34%;
-    }
-
-    .letter-table .rank {
-      width: 24%;
-      text-align: center;
-    }
-
-    .letter-table .job {
-      width: 33%;
-    }
-
-    .letter-table .sub {
-      font-size: 10px;
-      text-align: center;
-      padding: 2px;
-    }
-
-
-    /* ==================================================
-       9. ISI DAN PENUTUP SURAT
-    ================================================== */
-
-    .paragraph {
-      margin: 19px 0 16px;
-      text-align: justify;
-      text-indent: 45px;
-    }
-
-    .closing {
-      text-align: justify;
-      text-indent: 35px;
-      margin: 15px 0 28px;
-    }
-
-    .sign {
-      text-align: right;
-      margin: 0 15px 0 0;
-    }
-
-    .sign strong {
-      display: block;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
       margin-top: 8px;
     }
 
-    .notes {
-      margin-top: 34px;
-      font-size: 11.5px;
-    }
-
-    .notes-row {
-      display: grid;
-      grid-template-columns: 60px 18px 1fr;
-      margin: 3px 0;
-    }
-
-    .copy {
-      margin-top: 25px;
-      font-size: 11.5px;
-    }
-
 
     /* ==================================================
-       10. MODAL UPDATE PEJABAT
+       7. DOKUMEN SURAT
     ================================================== */
 
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: #0c1834a8;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 10;
-    }
-
-    .modal.open {
-      display: flex;
-    }
-
-    .modal-card {
+    #paper {
+      font: 16px 'Times New Roman', serif;
+      color: #111;
       background: white;
-      border-radius: 14px;
-      width: min(520px, 100%);
-      padding: 22px;
-      box-shadow: 0 18px 50px #0003;
+      padding: 20px;
+      max-width: 850px;
+      margin: auto;
     }
 
-    .modal-card h3 {
-      margin: 0 0 17px;
+    #paper img {
+      max-width: 100%;
+      display: block;
+      margin: 0 auto 12px;
     }
 
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 9px;
-      margin-top: 15px;
+    #paper table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+    }
+
+    #paper th,
+    #paper td {
+      border: 1px solid #222;
+      padding: 6px;
+      text-align: left;
+    }
+
+    #paper th {
+      text-align: center;
     }
 
 
     /* ==================================================
-       11. HALAMAN LOGIN
+       8. TANDA TANGAN
     ================================================== */
+
+    #sign {
+      margin: 25px 0 0 auto;
+      text-align: center;
+      width: 300px;
+      min-height: 170px;
+    }
+
+    #sign img {
+      max-height: 95px;
+      max-width: 165px;
+    }
+
+
+    /* ==================================================
+       9. CATATAN DAN STATUS
+    ================================================== */
+
+    .notes {
+      font-size: 12px;
+      margin-top: 20px;
+    }
 
     #login {
-      max-width: 440px;
+      max-width: 430px;
       margin: 8vh auto;
-      padding: 0 16px;
-    }
-
-    .login-card {
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 25px;
-      box-shadow: 0 8px 28px #20375b0b;
-    }
-
-    .login-card h2 {
-      margin: 0 0 8px;
-      font-size: 19px;
-    }
-
-    .login-card p {
-      font-size: 13px;
-      color: var(--muted);
+      text-align: left;
     }
 
     #msg {
       color: #b42318;
       white-space: pre-wrap;
-      font-size: 12px;
     }
 
 
     /* ==================================================
-       12. RESPONSIVE TABLET DAN HP
+       10. RESPONSIVE HP
     ================================================== */
 
-    @media (max-width: 950px) {
-      .shell {
+    @media (max-width: 650px) {
+
+      .grid {
         grid-template-columns: 1fr;
       }
 
-      .preview-wrap {
-        max-height: none;
+      .person {
+        align-items: flex-start;
+        flex-direction: column;
       }
 
-      #paper {
-        min-height: 0;
-        padding: 24px 20px;
-      }
-
-      .top-pill {
-        display: none;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .topbar {
-        padding: 15px;
-      }
-
-      .shell {
-        padding: 0 10px;
-        margin: 12px auto;
-        gap: 12px;
-      }
-
-      .form-body {
-        padding: 15px;
-      }
-
-      .grid2 {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
-
-      .panel-head {
-        padding: 15px;
-      }
-
-      .preview-wrap {
-        padding: 8px;
-      }
-
-      #paper {
-        padding: 18px 12px;
-        font-size: 10px;
-      }
-
-      .letter-table {
-        font-size: 8px;
-      }
-
-      .letter-table th,
-      .letter-table td {
-        padding: 3px 2px;
-      }
-
-      .letter-table .sub {
-        font-size: 7px;
-      }
-
-      .paper-number {
-        margin-bottom: 18px;
-      }
-
-      .letterhead {
-        max-height: none !important;
-      }
-
-      #paper .signature-image {
-        width: 165px;
-      }
-
-      #paper .footer-image {
-        width: 90%;
-      }
     }
 
 
     /* ==================================================
-       13. PENGATURAN CETAK / PDF
+       11. PENGATURAN CETAK / PDF
     ================================================== */
 
     @media print {
+
       body {
         background: #fff;
       }
 
-      .topbar,
       .no-print,
-      #login {
+      header {
         display: none !important;
       }
 
-      .shell {
-        display: block;
+      .wrap {
         margin: 0;
         padding: 0;
       }
 
-      .panel {
+      .card {
         border: 0;
         box-shadow: none;
-      }
-
-      .preview-wrap {
         padding: 0;
-        background: #fff;
-        overflow: visible;
       }
 
       #paper {
-        box-shadow: none;
-        margin: 0;
-        max-width: none;
-        width: 100%;
-        min-height: 0;
         padding: 0;
+        max-width: none;
       }
 
       @page {
         size: A4;
-        margin: 10mm;
+        margin: 12mm;
       }
+
     }
+
   </style>
 </head>
 
@@ -699,365 +304,311 @@
        HEADER APLIKASI
   ================================================== -->
 
-  <header class="topbar">
+  <header>
 
-    <div class="brand">
-      <div class="brand-mark">✦</div>
+    <h1>SURAT KETERANGAN BEBAS PIKET</h1>
 
-      <div>
-        <h1>Surat Keterangan Bebas Piket</h1>
-        <p>Satuan Polisi Pamong Praja Kabupaten Sukabumi</p>
-      </div>
-    </div>
-
-    <div class="top-pill">
-      Aplikasi Administrasi • Responsif PC & Mobile
-    </div>
+    <p>
+      Satuan Polisi Pamong Praja Kabupaten Sukabumi
+    </p>
 
   </header>
 
 
-  <!-- ==================================================
-       HALAMAN LOGIN
-  ================================================== -->
+  <div class="wrap">
 
-  <section id="login">
 
-    <div class="login-card">
+    <!-- ==================================================
+         HALAMAN LOGIN
+    ================================================== -->
+
+    <section id="login" class="card">
 
       <h2>Akses Aplikasi</h2>
 
-      <p>Masukkan password aplikasi untuk melanjutkan.</p>
+      <p class="muted">
+        Masukkan password aplikasi untuk melanjutkan.
+      </p>
 
-      <div class="field">
-        <label>Password</label>
-        <input
-          id="pw"
-          type="password"
-          autocomplete="current-password"
-          placeholder="Password aplikasi"
-        >
-      </div>
+      <label>Password</label>
 
-      <button class="btn primary" onclick="doLogin()">
+      <input
+        id="pw"
+        type="password"
+        autocomplete="current-password"
+      >
+
+      <button onclick="doLogin()">
         Masuk
       </button>
 
-      <div id="msg"></div>
-
-    </div>
-
-  </section>
-
-
-  <!-- ==================================================
-       APLIKASI UTAMA
-  ================================================== -->
-
-  <main class="shell hide" id="app">
-
-
-    <!-- ================================================
-         FORM SURAT
-    ================================================ -->
-
-    <section class="panel no-print">
-
-      <div class="panel-head">
-        <h2>Form Surat</h2>
-
-        <button class="btn soft" onclick="doLogout()">
-          Keluar
-        </button>
-      </div>
-
-
-      <div class="form-body">
-
-        <!-- INFORMASI SURAT -->
-
-        <div class="section-label">
-          Informasi surat
-        </div>
-
-        <div class="field">
-          <label>Nomor Surat (diisi manual)</label>
-
-          <input
-            id="num"
-            placeholder="Contoh: 800/....../Sekret-2026"
-          >
-        </div>
-
-        <div class="grid2">
-
-          <div class="field">
-            <label>Tanggal Terbit</label>
-            <input type="date" id="issue">
-          </div>
-
-          <div class="field">
-            <label>Tanggal Piket Mako</label>
-            <input type="date" id="piket">
-          </div>
-
-        </div>
-
-        <div class="field">
-          <label>Tanggal Bebas Piket (BP)</label>
-          <input type="date" id="bebas">
-        </div>
-
-
-        <!-- PEJABAT PENANDATANGAN -->
-
-        <div class="section-label" style="margin-top:12px">
-          Pejabat penandatangan
-        </div>
-
-        <div class="field">
-          <label>Nama Pejabat</label>
-          <input id="pejNama" readonly>
-        </div>
-
-        <div class="grid2">
-
-          <div class="field">
-            <label>NIP</label>
-            <input id="pejNip" readonly>
-          </div>
-
-          <div class="field">
-            <label>Jabatan</label>
-            <input id="pejJabatan" readonly>
-          </div>
-
-        </div>
-
-        <button
-          class="btn soft"
-          type="button"
-          onclick="openPejabat()"
-        >
-          ✎ Update Pejabat
-        </button>
-
-
-        <!-- TAMBAH ANGGOTA -->
-
-        <div class="section-label" style="margin-top:25px">
-          Tambah anggota bebas piket
-        </div>
-
-        <div class="employee-add">
-
-          <select id="employeeSelect">
-            <option value="">Cari / pilih nama atau NIP...</option>
-          </select>
-
-          <button
-            class="add-btn"
-            type="button"
-            onclick="addEmployee()"
-            title="Tambah anggota"
-          >
-            +
-          </button>
-
-        </div>
-
-        <p class="hint">
-          Pilih anggota dari daftar PIC, lalu tekan + untuk
-          memasukkannya ke tabel surat.
-        </p>
-
-
-        <!-- DAFTAR PEGAWAI TERPILIH -->
-
-        <div class="picked">
-
-          <div class="picked-head">
-            <span>No.</span>
-            <span>Nama / NIP • Pangkat / Jabatan</span>
-            <span></span>
-          </div>
-
-          <div id="pickedRows">
-            <div style="padding:14px;color:#8995a5;font-size:12px">
-              Belum ada anggota dipilih.
-            </div>
-          </div>
-
-        </div>
-
-
-        <!-- TOMBOL AKSI -->
-
-        <div class="actions">
-
-          <button class="btn success" onclick="saveArchive()">
-            ✓ Simpan Data
-          </button>
-
-          <button class="btn primary" onclick="showPreview()">
-            ▣ View Surat
-          </button>
-
-          <button class="btn gold" onclick="window.print()">
-            ↓ Cetak / Simpan PDF
-          </button>
-
-        </div>
-
-        <div class="status" id="status"></div>
-
-      </div>
+      <p id="msg"></p>
 
     </section>
 
 
-    <!-- ================================================
-         PREVIEW SURAT
-    ================================================ -->
+    <!-- ==================================================
+         APLIKASI UTAMA
+    ================================================== -->
 
-    <section class="panel">
+    <main id="app" class="hide">
 
-      <div class="panel-head">
-        <h2>Pratinjau Surat</h2>
-        <small>Hasil sebelum cetak / PDF</small>
-      </div>
 
-      <div class="preview-wrap">
+      <!-- ================================================
+           TOMBOL KELUAR
+      ================================================ -->
 
-        <div class="preview-toolbar">
-          <span>Preview A4 • periksa sebelum cetak</span>
-          <span>Live preview</span>
+      <section class="card no-print">
+
+        <div class="actions">
+
+          <button
+            class="secondary"
+            onclick="doLogout()"
+          >
+            Keluar
+          </button>
+
         </div>
 
+        <p class="muted">
+          Nomor surat diisi manual. Data pegawai diambil dari sheet PIC.
+        </p>
 
-        <!-- DOKUMEN SURAT -->
+      </section>
 
-        <article id="paper">
+
+      <!-- ================================================
+           DATA SURAT
+      ================================================ -->
+
+      <section class="card no-print">
+
+        <h2>Data Surat</h2>
+
+        <div class="grid">
+
+          <div>
+            <label>Nomor surat (manual)</label>
+
+            <input
+              id="num"
+              placeholder="Contoh: 800/....../Sekret-2026"
+            >
+          </div>
+
+          <div>
+            <label>Tanggal terbit</label>
+            <input id="issue" type="date">
+          </div>
+
+          <div>
+            <label>Tanggal Piket Mako</label>
+            <input id="piket" type="date">
+          </div>
+
+          <div>
+            <label>Tanggal Bebas Piket</label>
+            <input id="bebas" type="date">
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================================================
+           DAFTAR PEGAWAI
+      ================================================ -->
+
+      <section class="card no-print">
+
+        <h2>Daftar Pegawai</h2>
+
+        <label>Cari nama / NIP</label>
+
+        <input
+          id="search"
+          list="employees"
+          placeholder="Ketik nama atau NIP"
+        >
+
+        <datalist id="employees"></datalist>
+
+        <button onclick="addPerson()">
+          Tambah pegawai
+        </button>
+
+        <div id="people"></div>
+
+      </section>
+
+
+      <!-- ================================================
+           PEJABAT PENANDATANGAN
+      ================================================ -->
+
+      <section class="card no-print">
+
+        <h2>Pejabat Penandatangan</h2>
+
+        <label>Pilih pejabat dari data PIC</label>
+
+        <select id="officialSelect"></select>
+
+        <button
+          class="gold"
+          onclick="updateOfficial()"
+        >
+          Perbarui data sheet Pejabat
+        </button>
+
+        <p id="officialInfo" class="muted"></p>
+
+      </section>
+
+
+      <!-- ================================================
+           DOKUMEN DAN TOMBOL AKSI
+      ================================================ -->
+
+      <section class="card no-print">
+
+        <h2>Dokumen</h2>
+
+        <div class="actions">
+
+          <button onclick="preview()">
+            Pratinjau surat
+          </button>
+
+          <button onclick="saveArchive()">
+            Simpan arsip ke Spreadsheet
+          </button>
+
+          <button
+            class="gold"
+            onclick="window.print()"
+          >
+            Cetak / Simpan PDF
+          </button>
+
+        </div>
+
+        <p id="status" class="muted"></p>
+
+      </section>
+
+
+      <!-- ================================================
+           PREVIEW SURAT
+      ================================================ -->
+
+      <section class="card" id="preview">
+
+        <div id="paper">
+
+          <!-- KOP SURAT ATAS -->
 
           <img
-            class="letterhead"
             id="kopAtas"
-            alt="Kop Surat Satpol PP"
+            alt="Kop surat atas"
           >
 
-          <div class="paper-title">
-            SURAT KETERANGAN
-          </div>
 
-          <div class="paper-number">
-            Nomor : <span id="pnum">-</span>
-          </div>
+          <!-- JUDUL SURAT -->
+
+          <h3 style="text-align:center;text-decoration:underline">
+            SURAT KETERANGAN
+          </h3>
+
+          <p style="text-align:center">
+            Nomor: <span id="pnum"></span>
+          </p>
 
 
           <!-- IDENTITAS PEJABAT -->
 
-          <div class="paper-intro">
-            Yang bertanda tangan di bawah ini :
-          </div>
+          <p>
+            Yang bertanda tangan di bawah ini:
+          </p>
 
-          <div class="official">
+          <p>
+            Nama :
+            <b id="oname"></b>
 
-            <div>
-              <span>Nama</span>
-              <span>:</span>
-              <b id="pname">-</b>
-            </div>
+            <br>
 
-            <div>
-              <span>Jabatan</span>
-              <span>:</span>
-              <span id="pjob">-</span>
-            </div>
-
-          </div>
+            Jabatan :
+            <span id="ojob"></span>
+          </p>
 
 
-          <!-- TABEL ANGGOTA -->
+          <!-- TABEL PEGAWAI -->
 
-          <p>Dengan ini menerangkan bahwa:</p>
+          <p>
+            Dengan ini menerangkan bahwa:
+          </p>
 
-          <table class="letter-table">
+          <table>
 
             <thead>
 
               <tr>
-                <th class="no">NO.</th>
-                <th class="name">NAMA / NIP</th>
-                <th class="rank">PANGKAT / GOL. RUANG</th>
-                <th class="job">JABATAN</th>
-              </tr>
-
-              <tr>
-                <td class="sub">1</td>
-                <td class="sub">2</td>
-                <td class="sub">3</td>
-                <td class="sub">4</td>
+                <th>No.</th>
+                <th>Nama / NIP</th>
+                <th>Pangkat / Golongan</th>
+                <th>Jabatan</th>
               </tr>
 
             </thead>
 
-            <tbody id="tbody">
-
-              <tr>
-                <td colspan="4" style="text-align:center">
-                  Belum ada anggota dipilih
-                </td>
-              </tr>
-
-            </tbody>
+            <tbody id="tbody"></tbody>
 
           </table>
 
 
           <!-- ISI SURAT -->
 
-          <p class="paragraph">
+          <p>
             Nama yang tercantum tersebut adalah anggota yang telah
             melaksanakan Piket Mako tanggal
-            <b id="ppiket">-</b>,
-            pada Satuan Polisi Pamong Praja Kabupaten Sukabumi dan
-            diberikan dispensasi
-            <b>
-              Bebas Piket (BP) pada tanggal
-              <span id="pbebas">-</span>
-            </b>.
+            <b id="ppiket"></b>,
+            pada Satuan Polisi Pamong Praja Kabupaten Sukabumi
+            dan diberikan dispensasi Bebas Piket (BP) pada tanggal
+            <b id="pbebas"></b>.
           </p>
 
-          <p class="closing">
+          <p>
             Demikian Surat Keterangan Bebas Piket ini dibuat untuk
             digunakan sebagaimana mestinya. Kepada yang berkepentingan
             diharap dimaklum.
           </p>
 
 
-          <!-- TANDA TANGAN -->
+          <!-- TANDA TANGAN PEJABAT -->
 
-          <div class="sign">
+          <div id="sign">
 
-            <span>
-              Palabuhanratu, <span id="pissue">-</span>
-            </span>
+            <div>
+              Palabuhanratu,
+              <span id="pissue"></span>
+            </div>
 
-            <strong id="pjob2">
-              KEPALA SATUAN POLISI PAMONG PRAJA
-            </strong>
+            <b id="ojob2"></b>
 
             <img
-              class="signature-image"
               id="tte"
               alt="Tanda tangan elektronik"
             >
 
-            <strong>
-              <u id="pname2"></u>
-            </strong>
+            <b>
+              <u id="oname2"></u>
+            </b>
 
-            <span id="pnip"></span>
+            <br>
+
+            <span id="onip"></span>
 
           </div>
 
@@ -1066,95 +617,34 @@
 
           <div class="notes">
 
-            <div class="notes-row">
-              <b>Catatan</b>
-              <span>:</span>
-              <span>
-                1. Petugas yang sedang Bebas Piket adalah anggota
-                cadangan yang bilamana diperlukan dapat dipanggil
-                sewaktu-waktu untuk kepentingan kedinasan.
-              </span>
-            </div>
+            Catatan:
 
-            <div class="notes-row">
-              <span></span>
-              <span></span>
-              <span>
-                2. Dispensasi Bebas Piket tidak berlaku bagi anggota
-                yang tidak melaksanakan Piket Mako.
-              </span>
-            </div>
-
-          </div>
-
-
-          <!-- TEMBUSAN -->
-
-          <div class="copy">
-            <b>Tembusan, kepada :</b>
             <br>
-            Yth. Sekretaris Daerah Kab. Sukabumi (SL)
+
+            1. Petugas yang sedang Bebas Piket adalah anggota cadangan
+            yang bilamana diperlukan dapat dipanggil sewaktu-waktu
+            untuk kepentingan kedinasan.
+
+            <br>
+
+            2. Dispensasi Bebas Piket tidak berlaku bagi anggota
+            yang tidak melaksanakan Piket Mako.
+
           </div>
+
+
+          <!-- KOP SURAT BAWAH -->
 
           <img
-            class="footer-image"
             id="kopBawah"
-            alt="Keterangan tanda tangan elektronik BSrE BSSN"
+            alt="Kop surat bawah"
           >
 
-        </article>
+        </div>
 
-      </div>
+      </section>
 
-    </section>
-
-  </main>
-
-
-  <!-- ==================================================
-       MODAL UPDATE PEJABAT
-  ================================================== -->
-
-  <div class="modal" id="pejModal">
-
-    <div class="modal-card">
-
-      <h3>Update Pejabat Penandatangan</h3>
-
-      <div class="field">
-
-        <label>Pilih pejabat dari data pegawai PIC</label>
-
-        <select
-          id="editNama"
-          onchange="fillEditOfficial()"
-        ></select>
-
-      </div>
-
-      <div class="field">
-        <label>NIP</label>
-        <input id="editNip" readonly>
-      </div>
-
-      <div class="field">
-        <label>Jabatan</label>
-        <input id="editJabatan" readonly>
-      </div>
-
-      <div class="modal-actions">
-
-        <button class="btn soft" onclick="closePejabat()">
-          Batal
-        </button>
-
-        <button class="btn primary" onclick="savePejabat()">
-          Simpan Perubahan
-        </button>
-
-      </div>
-
-    </div>
+    </main>
 
   </div>
 
@@ -1164,6 +654,7 @@
   ================================================== -->
 
   <script>
+
 
     // ==================================================
     // 1. KONFIGURASI DAN VARIABEL
@@ -1203,6 +694,7 @@
         const s = document.createElement('script');
 
         const timer = setTimeout(() => {
+
           cleanup();
 
           reject(
@@ -1222,6 +714,7 @@
 
 
         window[cb] = r => {
+
           cleanup();
 
           r && r.ok
@@ -1229,17 +722,23 @@
             : reject(
                 Error(r && r.error || 'Terjadi kesalahan API.')
               );
+
         };
 
 
+        const payloadText = encodeURIComponent(
+          JSON.stringify(payload)
+        );
+
+
         s.onerror = () => {
+
           cleanup();
 
           reject(
-            Error(
-              'Tidak dapat menghubungi Apps Script. Periksa URL dan deployment.'
-            )
+            Error('Tidak dapat menghubungi Apps Script.')
           );
+
         };
 
 
@@ -1247,9 +746,7 @@
           API_URL +
           '?action=' + encodeURIComponent(action) +
           '&callback=' + cb +
-          '&payload=' + encodeURIComponent(
-            JSON.stringify(payload)
-          );
+          '&payload=' + payloadText;
 
         document.body.appendChild(s);
 
@@ -1259,29 +756,12 @@
 
 
     // ==================================================
-    // 3. FUNGSI PENGAMAN TEKS HTML
-    // ==================================================
-
-    function esc(s) {
-
-      return String(s ?? '').replace(/[&<>"']/g, c => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      }[c]));
-
-    }
-
-
-    // ==================================================
-    // 4. LOGIN APLIKASI
+    // 3. LOGIN APLIKASI
     // ==================================================
 
     async function doLogin() {
 
-      $('msg').textContent = 'Memeriksa akses...';
+      $('msg').textContent = 'Memeriksa...';
 
       try {
 
@@ -1295,50 +775,49 @@
 
         staff = d.employees || [];
         official = d.official || {};
-
-        // Backend saat ini mengembalikan properti bernama imgs.
         images = d.imgs || d.images || {};
 
-        $('kopAtas').src = images.kopAtas || '';
-        $('tte').src = images.tte || '';
-        $('kopBawah').src = images.kopBawah || '';
 
-        $('login').style.display = 'none';
+        // Tampilkan aplikasi
+
+        $('login').classList.add('hide');
         $('app').classList.remove('hide');
 
         $('issue').value = d.today || '';
 
 
-        // Daftar pegawai
+        // Memuat gambar surat
 
-        $('employeeSelect').innerHTML =
-          '<option value="">Cari / pilih nama atau NIP...</option>' +
-          staff.map((e, i) =>
-            '<option value="' + i + '">' +
-            esc(e.name) +
-            ' — NIP ' +
-            esc(e.nip) +
-            '</option>'
-          ).join('');
+        ['kopAtas', 'tte', 'kopBawah'].forEach(k => {
+          $(k).src = images[k] || '';
+        });
 
 
-        // Daftar pejabat
+        // Memuat daftar pegawai
 
-        $('editNama').innerHTML =
+        $('employees').innerHTML = staff.map(x =>
+          '<option value="' +
+          esc(x.name + ' — ' + x.nip) +
+          '">'
+        ).join('');
+
+
+        // Memuat daftar pejabat
+
+        $('officialSelect').innerHTML =
           '<option value="">-- Pilih pejabat --</option>' +
-          staff.map(e =>
-            '<option value="' + esc(e.name) + '">' +
-            esc(e.name) +
+          staff.map(x =>
+            '<option value="' + esc(x.name) + '">' +
+            esc(x.name) +
             '</option>'
           ).join('');
 
 
-        fillOfficial(official);
-        updatePreview();
+        setOfficial(official);
 
       } catch (e) {
 
-        $('msg').textContent = e.message || String(e);
+        $('msg').textContent = e.message;
 
       }
 
@@ -1346,115 +825,100 @@
 
 
     // ==================================================
-    // 5. DATA PEJABAT PENANDATANGAN
+    // 4. LOGOUT APLIKASI
     // ==================================================
 
-    function fillOfficial(o) {
+    async function doLogout() {
 
-      official = o || {};
+      try {
 
-      $('pejNama').value = official.name || '';
-      $('pejNip').value = official.nip || '';
-      $('pejJabatan').value = official.job || '';
+        await api('logout', {
+          token
+        });
 
-      $('pname').textContent =
-        $('pname2').textContent =
-        official.name || '-';
+      } catch (e) {}
 
-      $('pjob').textContent =
-        $('pjob2').textContent =
-        official.job || '-';
 
-      $('pnip').textContent =
-        official.nip ? 'NIP. ' + official.nip : '';
+      token = '';
+      chosen = [];
+
+      $('app').classList.add('hide');
+      $('login').classList.remove('hide');
+      $('pw').value = '';
 
     }
 
 
     // ==================================================
-    // 6. TAMBAH ANGGOTA BEBAS PIKET
+    // 5. PENGAMAN TEKS HTML
     // ==================================================
 
-    function addEmployee() {
+    function esc(s) {
 
-      const v = $('employeeSelect').value;
+      return String(s || '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[c]));
 
-      if (v === '') {
-        return alert('Pilih pegawai terlebih dahulu.');
+    }
+
+
+    // ==================================================
+    // 6. TAMBAH PEGAWAI
+    // ==================================================
+
+    function addPerson() {
+
+      const v = $('search').value.trim();
+
+      const e = staff.find(x =>
+        v === x.name ||
+        v === x.name + ' — ' + x.nip ||
+        (x.nip && v === x.nip)
+      );
+
+      if (!e) {
+        return alert('Pilih pegawai dari daftar PIC.');
       }
 
-      const e = staff[Number(v)];
-
-      if (
-        chosen.some(x =>
-          x.name === e.name &&
-          x.nip === e.nip
-        )
-      ) {
+      if (chosen.some(x => x.name === e.name)) {
         return alert('Pegawai sudah dipilih.');
       }
 
       chosen.push(e);
 
-      $('employeeSelect').value = '';
+      $('search').value = '';
 
-      renderPicked();
-      updatePreview();
-
-    }
-
-
-    // ==================================================
-    // 7. HAPUS ANGGOTA
-    // ==================================================
-
-    function removeEmployee(i) {
-
-      chosen.splice(i, 1);
-
-      renderPicked();
-      updatePreview();
+      drawPeople();
 
     }
 
 
     // ==================================================
-    // 8. TAMPILKAN DAFTAR ANGGOTA TERPILIH
+    // 7. TAMPILKAN DAFTAR PEGAWAI
     // ==================================================
 
-    function renderPicked() {
+    function drawPeople() {
 
-      const h = $('pickedRows');
+      $('people').innerHTML = chosen.map((e, i) =>
 
-      if (!chosen.length) {
-
-        h.innerHTML =
-          '<div style="padding:14px;color:#8995a5;font-size:12px">' +
-          'Belum ada anggota dipilih.' +
-          '</div>';
-
-        return;
-      }
-
-
-      h.innerHTML = chosen.map((e, i) =>
-
-        '<div class="picked-row">' +
-
-          '<b>' + (i + 1) + '.</b>' +
+        '<div class="person">' +
 
           '<span>' +
-            '<b>' + esc(e.name) + '</b>' +
-
-            '<small>' +
-              'NIP. ' + esc(e.nip) +
-              ' · ' + esc(e.rank) +
-              ' · ' + esc(e.job) +
-            '</small>' +
+            esc(e.name) +
+            ' | ' +
+            esc(e.nip) +
+            ' | ' +
+            esc(e.rank) +
+            ' | ' +
+            esc(e.job) +
           '</span>' +
 
-          '<button class="remove" onclick="removeEmployee(' + i + ')">' +
-            '×' +
+          '<button class="secondary" onclick="removePerson(' + i + ')">' +
+            'Hapus' +
           '</button>' +
 
         '</div>'
@@ -1465,67 +929,76 @@
 
 
     // ==================================================
-    // 9. MODAL UPDATE PEJABAT
+    // 8. HAPUS PEGAWAI
     // ==================================================
 
-    function openPejabat() {
+    function removePerson(i) {
 
-      $('editNama').value = official.name || '';
+      chosen.splice(i, 1);
 
-      fillEditOfficial();
-
-      $('pejModal').classList.add('open');
-
-    }
-
-
-    function closePejabat() {
-
-      $('pejModal').classList.remove('open');
-
-    }
-
-
-    function fillEditOfficial() {
-
-      const e = staff.find(
-        x => x.name === $('editNama').value
-      );
-
-      $('editNip').value = e ? e.nip : '';
-      $('editJabatan').value = e ? e.job : '';
+      drawPeople();
 
     }
 
 
     // ==================================================
-    // 10. SIMPAN PERUBAHAN PEJABAT
+    // 9. DATA PEJABAT PENANDATANGAN
     // ==================================================
 
-    async function savePejabat() {
+    function setOfficial(o) {
+
+      official = o || {};
+
+      $('oname').textContent =
+        $('oname2').textContent =
+        official.name || '';
+
+      $('ojob').textContent =
+        $('ojob2').textContent =
+        official.job || '';
+
+      $('onip').textContent =
+        official.nip
+          ? 'NIP. ' + official.nip
+          : '';
+
+      $('officialInfo').textContent = [
+        official.name,
+        official.nip,
+        official.job
+      ].filter(Boolean).join(' | ');
+
+    }
+
+
+    // ==================================================
+    // 10. UPDATE PEJABAT
+    // ==================================================
+
+    async function updateOfficial() {
 
       try {
 
-        const name = $('editNama').value;
+        const n = $('officialSelect').value;
 
-        if (!name) {
+        if (!n) {
           throw Error('Pilih nama pejabat.');
         }
 
-        const o = await api('updateOfficial', {
-          token,
-          name
-        });
+        setOfficial(
+          await api('updateOfficial', {
+            token,
+            name: n
+          })
+        );
 
-        fillOfficial(o);
-        closePejabat();
-
-        $('status').textContent =
-          'Data pejabat pada sheet Pejabat berhasil diperbarui.';
+        alert(
+          'Data pejabat pada sheet Pejabat telah diperbarui.'
+        );
 
       } catch (e) {
 
-        $('status').textContent = e.message || String(e);
+        alert(e.message);
 
       }
 
@@ -1538,29 +1011,32 @@
 
     function dateID(v) {
 
-      if (!v) {
-        return '........................';
-      }
-
-      const [y, m, d] = v.split('-').map(Number);
-
-      return new Intl.DateTimeFormat('id-ID', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      }).format(new Date(y, m - 1, d));
+      return v
+        ? new Date(v + 'T00:00:00').toLocaleDateString(
+            'id-ID',
+            {
+              day: '2-digit',
+              month: 'long',
+              year: 'numeric'
+            }
+          )
+        : '........';
 
     }
 
 
     // ==================================================
-    // 12. UPDATE PREVIEW SURAT
+    // 12. PRATINJAU SURAT
     // ==================================================
 
-    function updatePreview() {
+    function preview() {
+
+      if (!chosen.length) {
+        return alert('Pilih minimal satu pegawai.');
+      }
 
       $('pnum').textContent =
-        $('num').value || '-';
+        $('num').value;
 
       $('pissue').textContent =
         dateID($('issue').value);
@@ -1572,62 +1048,46 @@
         dateID($('bebas').value);
 
 
-      // Tabel pegawai
+      // Membuat tabel pegawai
 
-      $('tbody').innerHTML = chosen.length
+      $('tbody').innerHTML = chosen.map((e, i) =>
 
-        ? chosen.map((e, i) =>
+        '<tr>' +
 
-            '<tr>' +
+          '<td style="text-align:center">' +
+            (i + 1) +
+          '</td>' +
 
-              '<td class="no">' +
-                (i + 1) +
-                '.' +
-              '</td>' +
+          '<td>' +
+            esc(e.name) +
+            '<br>NIP. ' +
+            esc(e.nip) +
+          '</td>' +
 
-              '<td>' +
-                esc(e.name) +
-                '<br>NIP. ' +
-                esc(e.nip) +
-              '</td>' +
+          '<td>' +
+            esc(e.rank) +
+          '</td>' +
 
-              '<td class="rank">' +
-                esc(e.rank) +
-              '</td>' +
+          '<td>' +
+            esc(e.job) +
+          '</td>' +
 
-              '<td>' +
-                esc(e.job) +
-              '</td>' +
+        '</tr>'
 
-            '</tr>'
-
-          ).join('')
-
-        : '<tr><td colspan="4" style="text-align:center">' +
-          'Belum ada anggota dipilih' +
-          '</td></tr>';
-
-    }
+      ).join('');
 
 
-    // ==================================================
-    // 13. TAMPILKAN PREVIEW SURAT
-    // ==================================================
+      // Arahkan ke preview surat
 
-    function showPreview() {
-
-      updatePreview();
-
-      $('paper').scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
+      $('preview').scrollIntoView({
+        behavior: 'smooth'
       });
 
     }
 
 
     // ==================================================
-    // 14. SIMPAN ARSIP SURAT
+    // 13. SIMPAN ARSIP KE SPREADSHEET
     // ==================================================
 
     async function saveArchive() {
@@ -1640,15 +1100,20 @@
           !$('piket').value ||
           !$('bebas').value
         ) {
-          throw Error(
-            'Lengkapi nomor surat dan seluruh tanggal.'
-          );
+          throw Error('Lengkapi seluruh data surat.');
         }
 
         if (!chosen.length) {
           throw Error('Pilih minimal satu pegawai.');
         }
 
+
+        // Perbarui preview sebelum menyimpan
+
+        preview();
+
+
+        // Kirim data ke Apps Script
 
         const r = await api('saveLetter', {
 
@@ -1672,7 +1137,7 @@
 
       } catch (e) {
 
-        $('status').textContent = e.message || String(e);
+        $('status').textContent = e.message;
 
       }
 
@@ -1680,32 +1145,7 @@
 
 
     // ==================================================
-    // 15. LOGOUT APLIKASI
-    // ==================================================
-
-    async function doLogout() {
-
-      try {
-
-        await api('logout', {
-          token
-        });
-
-      } catch (e) {}
-
-
-      token = '';
-      chosen = [];
-
-      $('app').classList.add('hide');
-      $('login').style.display = 'block';
-      $('pw').value = '';
-
-    }
-
-
-    // ==================================================
-    // 16. EVENT LISTENER
+    // 14. EVENT LISTENER
     // ==================================================
 
     $('pw').addEventListener('keydown', e => {
@@ -1716,12 +1156,6 @@
 
     });
 
-
-    ['num', 'issue', 'piket', 'bebas'].forEach(id => {
-
-      $(id).addEventListener('input', updatePreview);
-
-    });
 
   </script>
 
