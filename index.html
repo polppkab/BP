@@ -650,7 +650,7 @@
             )
           );
 
-        }, 30000);
+        }, 45000);
 
 
         function cleanup() {
@@ -716,17 +716,17 @@
 
       try {
 
-        token = await api('login', {
+        // Satu kali perjalanan ke server: login sekaligus mengambil data awal.
+        const d = await api('loginInit', {
           password: $('pw').value
         });
 
-        const d = await api('initial', {
-          token
-        });
+        token = d.token || '';
+        if (!token) throw Error('Token login tidak diterima dari server.');
 
         staff = d.employees || [];
         official = d.official || {};
-        images = d.images || {};
+        images = d.images || d.imgs || {};
 
 
         // Tampilkan aplikasi
