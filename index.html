@@ -208,7 +208,13 @@
     }
 
     #paper .intro { margin: 0 0 2px; }
-    #paper .official-detail { margin: 0 0 22px; }
+    #paper .official-detail {
+      display: grid;
+      grid-template-columns: 72px 14px 1fr;
+      column-gap: 0;
+      margin: 0 0 22px;
+    }
+    #paper .official-detail .colon { text-align: center; }
     #paper .explain { margin: 0 0 8px; }
 
     #paper table {
@@ -265,15 +271,19 @@
       line-height: 1.25;
     }
 
-    #sign .sign-city { text-align: right; margin-bottom: 4px; }
-    #sign .sign-job { display: block; }
+    #sign .sign-city { text-align: right; margin-bottom: 8px; }
+    #sign .sign-job {
+      display: block;
+      font-size: 16px;
+      line-height: 1.2;
+    }
 
     #sign img {
       display: block;
       width: auto;
-      max-width: 245px;
-      max-height: 90px;
-      margin: 3px auto 2px;
+      max-width: 290px;
+      max-height: 125px;
+      margin: 5px auto 2px;
       object-fit: contain;
     }
 
@@ -289,12 +299,14 @@
       line-height: 1.2;
       margin-top: 14px;
     }
-    .notes-label { grid-row: 1 / span 2; }
-    .note-item { margin-bottom: 4px; }
+    .notes-label { grid-column: 1; grid-row: 1 / span 2; }
+    .note-item { grid-column: 2; margin-bottom: 4px; }
     .copies { margin-top: 26px; font-size: 14px; line-height: 1.25; }
     #kopBawah {
-      width: 100%;
-      margin: 26px auto 0;
+      display: block;
+      width: auto;
+      max-width: 100%;
+      margin: 26px 0 0;
     }
 
     @media (max-width: 650px) {
@@ -548,10 +560,10 @@
 
           <!-- IDENTITAS PEJABAT -->
           <p class="intro">Yang bertanda tangan di bawah ini :</p>
-          <p class="official-detail">
-            Nama&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <b id="oname"></b><br>
-            Jabatan&nbsp;: <span id="ojob"></span>
-          </p>
+          <div class="official-detail">
+            <span>Nama</span><span class="colon">:</span><b id="oname"></b>
+            <span>Jabatan</span><span class="colon">:</span><span id="ojob"></span>
+          </div>
 
           <p class="explain">dengan ini menerangkan bahwa :</p>
 
@@ -589,16 +601,14 @@
 
           <!-- TANDA TANGAN -->
           <div id="sign">
-            <div class="sign-city">Palabuhanratu, <span id="pissue"></span></div>
+            <div class="sign-city"><b>Palabuhanratu, <span id="pissue"></span></b></div>
             <b class="sign-job" id="ojob2"></b>
             <img id="tte" alt="Tanda tangan elektronik">
-            <b><u id="oname2"></u></b><br>
-            <span id="onip"></span>
           </div>
 
           <!-- CATATAN -->
           <div class="notes">
-            <div class="notes-label">Catatan&nbsp; :</div>
+            <div class="notes-label">Catatan&nbsp;&nbsp;&nbsp;&nbsp;:</div>
             <div class="note-item">1. Petugas yang sedang Bebas Piket adalah anggota cadangan yang bilamana diperlukan dapat dipanggil sewaktu-waktu untuk kepentingan kedinasan.</div>
             <div class="note-item">2. Dispensasi Bebas Piket tidak berlaku bagi anggota yang tidak melaksanakan Piket Mako.</div>
           </div>
@@ -927,14 +937,9 @@
 
       official = o || {};
 
-      $('oname').textContent =
-        $('oname2').textContent = official.name || '';
-
-      $('ojob').textContent =
-        $('ojob2').textContent = official.job || '';
-
-      $('onip').textContent =
-        official.nip ? 'NIP. ' + official.nip : '';
+      $('oname').textContent = official.name || '';
+      $('ojob').textContent = official.job || '';
+      $('ojob2').textContent = official.job || '';
 
       $('officialInfo').textContent = [
         official.name,
